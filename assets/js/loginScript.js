@@ -1,23 +1,20 @@
+const loginForm = document.getElementById('loginForm');
+const registerBtn = document.getElementById('registerBtn');
 
-// Redirect to registration
-document.getElementById('registerBtn').addEventListener('click', () => {
-  window.location.href = 'index.html';
-});
+registerBtn.addEventListener('click', () => window.location.href = '../../index.html');
 
-// Handle login
-document.getElementById('loginForm').addEventListener('submit', (e) => {
+loginForm.addEventListener('submit', (e) => {
   e.preventDefault();
-
-  const username = document.getElementById('loginUsername').value.trim();
-  const password = document.getElementById('loginPassword').value.trim();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
 
   const users = JSON.parse(localStorage.getItem('users') || '[]');
-  const user = users.find(u => (u.username === username || u.email === username) && u.password === password);
+  const user = users.find(u => u.email === email && u.password === password);
 
-  if(user) {
-    sessionStorage.setItem('loggedInUser', JSON.stringify(user)); // Save session
-    window.location.href = 'table.html'; // Redirect to main page
+  if (user) {
+    sessionStorage.setItem('loggedInUser', JSON.stringify(user));
+    window.location.href = 'table.html';
   } else {
-    alert('Invalid credentials!');
+    alert('Invalid email or password!');
   }
 });

@@ -1,50 +1,35 @@
-// Registration form
 const form = document.getElementById('registrationForm');
+const loginBtn = document.getElementById('loginBtn');
 
-// Login button redirect
-document.getElementById('loginBtn').addEventListener('click', () => {
-  window.location.href = "../pages/login.html";
-});
+// Redirect to login
+loginBtn.addEventListener('click', () => window.location.href = 'assets/pages/login.html');
 
+// Handle registration
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
-  // Collect input values
-  const newUser = {
+  const user = {
     firstName: document.getElementById('firstName').value.trim(),
     lastName: document.getElementById('lastName').value.trim(),
-    username: document.getElementById('username').value.trim(),
     email: document.getElementById('email').value.trim(),
-    age: document.getElementById('age').value.trim(),
-    gender: document.getElementById('gender').value,
     address: document.getElementById('address').value.trim(),
+    age: document.getElementById('age').value.trim(),
     cell: document.getElementById('cell').value.trim(),
     password: document.getElementById('password').value
   };
 
-  // Get existing users
   let users = JSON.parse(localStorage.getItem('users') || '[]');
 
-  // Check if editing
-  const editIndex = document.getElementById('editIndex').value;
-  if(editIndex === "") {
-    // Check if user already exists
-    const exists = users.some(u => u.username === newUser.username || u.email === newUser.email);
-    if(exists) {
-      alert('User already exists! Please login.');
-      return;
-    }
-
-    // Add new user
-    users.push(newUser);
-  } else {
-    // Update existing user
-    users[editIndex] = newUser;
+  // Check if email already exists
+  if (users.some(u => u.email === user.email)) {
+    alert('Email already registered! Please login.');
+    return;
   }
 
-  // Save users to localStorage
+  users.push(user);
   localStorage.setItem('users', JSON.stringify(users));
 
-  alert('Registration successful! Please login.');
-  window.location.href = 'login.html'; // Redirect to login page
+  // alert('Registration successful! Please login.');
+  
+  window.location.href = 'assets/pages/login.html';
 });
